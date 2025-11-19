@@ -1,0 +1,19 @@
+PRACTICA TYPESCRIPT INVENTARIO
+
+1. Creacion de ficheros de proyecto
+
+- public
+    - index.html
+- src
+    - data
+        - info.ts
+    - domain
+        - entities
+            - producto.ts
+    - services
+        - 
+    - main.ts
+
+2. Creacion de repositorio en GitHub y enlace con el proyecto
+    - git remote add origin https://github.com/DIEGOFLOREZ1021/practica-repaso-typescript-inventario.git
+
