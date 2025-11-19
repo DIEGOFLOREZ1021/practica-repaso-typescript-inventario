@@ -1,7 +1,6 @@
 PRACTICA TYPESCRIPT INVENTARIO
 
-1. Creacion de ficheros de proyecto
-
+    1. Creacion de ficheros de proyecto
 - public
     - index.html
 - src
@@ -14,6 +13,98 @@ PRACTICA TYPESCRIPT INVENTARIO
         - 
     - main.ts
 
-2. Creacion de repositorio en GitHub y enlace con el proyecto
-    - git remote add origin https://github.com/DIEGOFLOREZ1021/practica-repaso-typescript-inventario.git
+    2. Creamos el archivo 'tsconfig.json' para la conversion de TypeScript a JavaScript
+    - {
+        "compilerOptions":{
+            "target": "ES2020",
+            "module": "ES2020",
+            "strict": true,
+            "outDir": "public/dist",
+            "rootDir": "src"
+        }
+    }
 
+    3. Creacion del array de productos en info.ts
+    - export const productos: Producto[] = [
+    { id: 1, nombre: "Teclado", categoria: "Periféricos", stock: 10 },
+    { id: 2, nombre: "Monitor", categoria: "Pantallas", stock: 5 },
+    { id: 3, nombre: "Ratón", categoria: "Periféricos", stock: 20 },
+    { id: 4, nombre: "Portátil", categoria: "Equipos", stock: 3 },
+    ];
+
+El array debemos tiparlo, sera de tipo Producto[]
+
+    4. Creamos la interface de Producto para el tipado de nuestro array
+    - export interface Producto {
+        id: number;
+        nombre: string;
+        categoria: string
+        stock: number;
+        }
+
+    5. Generamos el import de producto para que lo reconozca en info.ts
+- import {Producto} from "../domain/entities/producto";
+
+    6. Creacion de repositorio en GitHub y enlace con el proyecto
+Comandos en terminal:
+- git init
+- git remote add origin "https://github.com/DIEGOFLOREZ1021/practica-repaso-typescript-inventario.git"
+
+    7. Creacion de rama main para subir nuestros ficheros en primer el commit
+Comandos en terminal: 
+- git branch -M main
+- git add .
+- git commit -m "Creacion ficheros"
+- git push -u origin main
+
+    8. Creamos la rama feature/servicio-get-producto-service
+Esta rama va a trabajar con el servicio getProductoService.ts por medio de la busqueda por Id
+
+Comandos en la terminal:
+- git branch feature/servicio-get-producto-service (crear rama)
+- git checkout feature/servicio-get-producto-service (nos posicionamos en la rama)
+
+    9. Creamos el archivo getProductoService.ts en la careta de servicios
+Importamos los datos de productos desde info.ts
+- import { productos } from "../data/info";
+
+- export function getProducto(id: number): Promise<Producto>
+
+'id' es de tipo number pero tambien puede ser de tipo undefined para el control errores
+- number|undefined
+
+Control de resolve y reject:
+- const promesa = new Promise((resolve, reject)=>{
+        //VAMOS A SIMULAR LA LATENCIA DE UNA PETICCION AÑADIENDO DELAY CON SETIMEOUT
+        setTimeout(()=>{
+            const producto = productos.find(p => p.id === id);
+
+            if(producto){
+                resolve(producto);
+            }else{
+                reject('El producto con el id '+id+' no existe');
+            }
+        },800);
+    });
+
+En return mandamos producto donde estan almaecnados todos los datos y debemos mandarlo de tipo 'return promesa as Promise<string>;'
+
+    10. Subimos el servicio a su rama
+Comandos en la terminal:
+- git add .
+- git commit -m "Servicio de getProductoService'
+- git push origin feature/servicio-get-producto-service
+
+    11. Creamos la rama feature/servicio-get-producto-categoria-service
+Esta rama va a trabajar con el servicio getProductosPorCategoriaService que devuelve una lista de productos filtrados por categoria
+
+Comandos en la terminal:
+- git checkout main
+- git branch feature/servicio-get-producto-categoria-service
+- git checkout feature/servicio-get-producto-categoria-service
+
+    12. Creamos el servicio getProductosPorCategoriaService.ts en carpeta de servicios
+Importamos los datos de productos desde info.ts
+- import { productos } from "../data/info";
+
+export function getProductosPorCategoria(categoria: string):Promise<Producto[]>
